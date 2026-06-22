@@ -1,0 +1,290 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b132b;
+    color: #f4f4f9;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 🌟 หน้าจอเมนูต้อนรับแรกเข้า */
+.menu-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(11, 19, 43, 0.96);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.menu-card {
+    background: #1c2541; padding: 40px; border-radius: 24px;
+    width: 90%; max-width: 580px; text-align: center; border: 3px solid #ffea00;
+}
+.menu-btn {
+    width: 100%; padding: 16px; margin: 12px 0; border-radius: 14px;
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; border: none;
+}
+.play-btn { background: #ffea00; color: #111a36; }
+.rule-btn { background: #3a506b; color: white; }
+.back-btn { background: #ff4d6d; color: white; margin-top: 15px; }
+.rules-content { text-align: left; background: #0f1626; padding: 22px; border-radius: 14px; border: 1px solid #3a506b; }
+.rules-content ul { padding-left: 20px; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0; }
+
+/* 🎮 กระดานหลักของเกม */
+.game-container {
+    display: flex; width: 95vw; height: 90vh; max-width: 1200px;
+    background: #1c2541; border-radius: 20px; overflow: hidden; border: 2px solid #3a506b;
+}
+
+.visual-side {
+    flex: 1.2; position: relative; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 20px; border-right: 2px solid #3a506b; overflow: hidden;
+}
+.game-container.night .visual-side { background: linear-gradient(to bottom, #070b19, #1a233a); }
+.game-container.day-forest .visual-side { background: linear-gradient(to bottom, #52b788, #d8f3dc); }
+.game-container.day-forest .city-lights, .game-container.day-forest .stars, .game-container.day-forest .floating-star { display: none; }
+
+.scenery-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; }
+.stars { position: absolute; width: 100%; height: 50%; background-image: radial-gradient(white 1px, transparent 0); background-size: 40px 40px; opacity: 0.3; }
+
+.floating-celestial { 
+    position: absolute; 
+    top: 75px !important; 
+    left: 50px; 
+    font-size: 3.2rem; 
+    z-index: 2; 
+}
+
+.floating-star { position: absolute; font-size: 1.5rem; color: #ffea00; animation: pulseStar 2s infinite alternate; z-index: 2; }
+.floating-star.s1 { top: 110px; right: 25%; }        
+.floating-star.s2 { top: 160px; left: 35%; }       
+
+@keyframes pulseStar {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+.floating-cloud { position: absolute; font-size: 3.2rem; opacity: 0.35; z-index: 2; }
+.floating-cloud.c1 { top: 110px; animation: floatCloud 25s linear infinite; }  
+.floating-cloud.c2 { top: 170px; animation: floatCloud 35s linear infinite; animation-delay: -10s; } 
+
+@keyframes floatCloud {
+    0% { left: -15%; }
+    100% { left: 115%; }
+}
+
+/* 🦅 นกบินหันหน้าถูกทาง */
+.birds-zone { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+.bird { position: absolute; font-size: 1.5rem; opacity: 0.85; }
+.bird.b1 { top: 80px; animation: flyAcross 14s linear infinite; }
+.bird.b2 { top: 120px; animation: flyAcross 19s linear infinite; animation-delay: 4s; }
+
+@keyframes flyAcross {
+    0% { left: -50px; transform: scaleX(-1); }       
+    49% { transform: scaleX(-1); }
+    50% { left: 105%; transform: scaleX(1); }       
+    99% { transform: scaleX(1); }
+    100% { left: -50px; transform: scaleX(-1); }
+}
+.city-lights { position: absolute; bottom: 0; width: 100%; height: 20px; background-image: radial-gradient(#ffea00 1px, transparent 0); background-size: 15px 15px; opacity: 0.4; }
+
+/* 🎪 พื้นที่เวทีรวม */
+.shop-stage-area {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 310px !important;       
+    z-index: 5 !important;
+    overflow: visible !important;
+}
+
+.cafe-storefront { 
+    position: absolute !important; 
+    bottom: 0 !important; 
+    left: 0 !important; 
+    width: 100% !important; 
+    z-index: 10 !important; 
+}
+
+/* 🚐 รถตู้ด่าน 1 */
+.cafe-storefront.truck-mode .truck-body-css {
+    display: block !important;
+    width: 100% !important;
+    height: 230px !important;         
+    background: #475569 !important;   
+    border-top: 12px solid #ffea00 !important; 
+    border-radius: 16px 16px 0 0 !important;
+    position: relative !important;
+}
+
+.cafe-storefront.truck-mode .truck-window-cutout {
+    position: absolute !important;
+    top: 40px !important;
+    right: 12% !important;
+    width: 170px !important;          
+    height: 100px !important;           
+    background: rgba(15, 23, 42, 0.85) !important; 
+    border: 4px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;      
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+}
+
+.cafe-storefront.truck-mode .truck-wood-counter {
+    position: absolute !important;
+    bottom: 75px !important;           
+    right: 8% !important;
+    width: 210px !important;          
+    height: 24px !important;
+    background: #78350f !important;  
+    border-radius: 4px !important;
+    color: #fef08a; font-size: 0.75rem; text-align: center; font-weight: bold; padding-top: 4px;
+}
+.cafe-storefront.truck-mode .tent-shape-container { display: none !important; }
+
+.barista-img-element {
+    width: 155% !important;          
+    height: 155% !important;
+    object-fit: contain !important;
+    transform: translateY(28px) !important; 
+}
+
+/* ==========================================================
+    ⛺ [แก้ไข]: ปรับหน้าต่างช่องกระจกบาริสต้าด่านสองให้ขยับยกสูงขึ้นอีก
+   ========================================================== */
+.cafe-storefront.tent-mode { background: none !important; width: 100% !important; height: 230px !important; }
+.cafe-storefront.tent-mode .truck-body-css { display: none !important; }
+
+.cafe-storefront.tent-mode .tent-shape-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 440px !important;          
+    height: 230px !important;         
+    position: absolute !important; 
+    bottom: 0 !important; 
+    left: 56% !important; 
+    transform: translateX(-50%) !important;
+}
+
+.tent-top-triangle {
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 220px solid transparent !important;
+    border-right: 220px solid transparent !important;
+    border-bottom: 70px solid #ffe3a8 !important; 
+    position: relative !important;
+}
+
+.tent-main-wall {
+    width: 100% !important;
+    height: 160px !important;
+    background: #ffe3a8 !important;
+    border-left: 6px solid #40916c !important;
+    border-right: 6px solid #40916c !important;
+    position: relative !important;
+}
+
+/* ขยับยกระดับช่องหน้าต่างขึ้นสูงอีก (`top: 5px`) เพื่อความสมดุล */
+.tent-window-cutout {
+    position: absolute !important;
+    top: 5px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 170px !important;          
+    height: 100px !important;           
+    background: rgba(15, 23, 42, 0.85) !important; 
+    border: 4px solid #40916c !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;      
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+}
+
+.tent-wood-counter {
+    position: absolute !important;
+    bottom: 22px !important;           
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 210px !important;          
+    height: 24px !important;
+    background: #78350f !important;  
+    border-radius: 4px !important;
+    color: #fef08a; font-size: 0.75rem; text-align: center; font-weight: bold; padding-top: 4px;
+}
+
+/* ==========================================================
+   🐻 [แก้ไข]: ดึงตัวละครลูกค้าลงมาให้ลึกชิดติดระนาบขอบดินสีเทาและเขียวเพิ่มขึ้นอีก
+   ========================================================== */
+.npc-visitor-box {
+    position: absolute !important;
+    left: 15px !important;           
+    width: 350px !important;        
+    height: 350px !important;       
+    z-index: 20 !important;          
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+}
+
+/* ปรับค่าเพิ่มความลึกติดลบลงไปอีก เพื่อให้ส้นเท้าเหยียบพอดีขอบดินล่าง ไม่ลอยค้างเหนือแถบ */
+.game-container.night .npc-visitor-box {
+    bottom: -96px !important;       /* ดึงต่ำลงลึกชิดสนิทกับขอบแถบสีเทา */
+}
+.game-container.day-forest .npc-visitor-box {
+    bottom: -78px !important;       /* ดึงต่ำลงลึกชิดสนิทกับขอบแถบสีเขียว */
+}
+
+.npc-image-element {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;  
+}
+
+/* แผงควบคุมและส่วนอื่น ๆ */
+.endgame-emoji { font-size: 5rem; z-index: 25; margin-bottom: 60px; animation: bounceGentle 1.5s infinite; }
+@keyframes bounceGentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.npc-walk-in { animation: walkInEffect 0.3s ease-out forwards !important; }
+.npc-walk-out { animation: walkOutEffect 0.3s ease-in forwards !important; }
+@keyframes walkInEffect { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes walkOutEffect { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.95); opacity: 0; } }
+
+.control-side { flex: 1; display: flex; flex-direction: column; padding: 20px; gap: 15px; background: #0f1626; overflow-y: auto; z-index: 30; }
+#gameplay-panel { flex: 1.8; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.dialogue-box { background: #1c2541; padding: 18px; border-radius: 15px; border-left: 5px solid #ffea00; min-height: 130px; }
+.dialogue-box h3 { color: #ffea00; margin-bottom: 6px; }
+
+.button-grid { display: flex !important; flex-direction: column !important; gap: 10px !important; width: 100% !important; }
+.button-grid button { 
+    background: #3a506b !important; color: white !important; border: none !important; padding: 16px 20px !important;   
+    border-radius: 12px !important; cursor: pointer !important; text-align: left !important; font-size: 0.95rem !important;
+    line-height: 1.4 !important; transition: all 0.2s ease !important;
+}
+.button-grid button:hover { background: #ffea00 !important; color: #111a36 !important; font-weight: bold !important; }
+
+.menu-grid { background: #1c2541; padding: 12px; border-radius: 12px; border: 1px dashed #3a506b; }
+.menu-options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.menu-options button { padding: 8px; background: #3a506b; color: white; border: none; border-radius: 8px; cursor: pointer; }
+.menu-options button:hover { background: #ffea00; color: #111a36; }
+
+.shop-panel { background: #1c2541; padding: 15px; border-radius: 15px; border-top: 4px solid #ffea00; }
+.shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shop-grid button { padding: 8px; color: white; background: #3a506b; border: none; border-radius: 6px; cursor: pointer; }
+.shop-grid button:hover { background: #ffea00; color: #111a36; font-weight: bold; }
+
+.event-box { background: #49111c; border-left: 5px solid #ff4d6d; padding: 15px; border-radius: 12px; }
+.hidden { display: none !important; }
+.main-btn { width: 100%; text-align: center; background: #ffea00; color: #111a36; font-weight: bold; padding: 12px; border-radius: 10px; border: none; cursor: pointer; }

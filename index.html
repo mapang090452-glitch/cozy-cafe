@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cat Cafe - Final Fixed Placement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-menu-overlay" class="menu-overlay">
+        <div class="menu-card">
+            <div class="menu-welcome-icon">🐾☕🏕️</div>
+            <h2>Cozy Cat Cafe</h2>
+            <p class="menu-subtitle">เกมบาริสต้าแมวฮีลใจและบริหารร้านค้า</p>
+            <hr>
+            
+            <div id="menu-main-buttons">
+                <button class="menu-btn play-btn" onclick="startGame()">เริ่มเปิดร้านเลยเหมียว 🐾</button>
+                <button class="menu-btn rule-btn" onclick="toggleRules(true)">📖 อ่านกฎระเบียบร้านค้า</button>
+            </div>
+
+            <div id="rules-box" class="rules-content hidden">
+                <h3>📜 คู่มือการดำเนินกิจการคาเฟ่แมว</h3>
+                <ul>
+                    <li><b>การบริการลูกค้า:</b> ฟังปัญหาใจของลูกค้า เลือกช้อยส์ปลอบใจ และเสิร์ฟเมนูเครื่องดื่มให้ถูกต้อง</li>
+                    <li><b>🚨 กฎเหล็กสั่งปิดร้าน:</b> หากคะแนนความพึงพอใจลดลงเหลือ 50% หรือต่ำกว่า จะเกมโอเวอร์ทันที</li>
+                </ul>
+                <button class="menu-btn back-btn" onclick="toggleRules(false)">ย้อนกลับ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-canvas" class="game-container night">
+        
+        <div class="visual-side">
+            <div class="hud">
+                <div class="stat-group">
+                    <span class="stat">🪙 คอยส์ร้าน: <span id="coin-count">15</span></span>
+                    <span class="stat">💖 ความพึงพอใจ: <span id="satisfaction-count">100</span>%</span>
+                </div>
+                <div class="stat-group text-right">
+                    <span class="stat">🎪 ด่านที่: <span id="stage-indicator" style="color: #ffea00;">1 (รถตู้ภูเขา)</span></span>
+                    <span class="stat">🔒 สภาพร้าน: <span id="life-hearts">⭐⭐⭐</span></span>
+                </div>
+            </div>
+
+            <div class="scenery-bg">
+                <div class="stars"></div>
+                <div id="sky-celestial" class="floating-celestial">🌙</div>
+                <div id="birds-container" class="birds-zone hidden">
+                    <div class="bird b1">🦅</div>
+                    <div class="bird b2">🦅</div>
+                </div>
+                <div class="floating-star s1">⭐</div>
+                <div class="floating-star s2">⭐</div>
+                <div class="floating-cloud c1">☁️</div>
+                <div class="floating-cloud c2">☁️</div>
+                <div class="city-lights"></div>
+            </div>
+
+            <div class="shop-stage-area">
+
+                <div id="cafe-building" class="cafe-storefront truck-mode">
+                    <!-- ด่าน 1: โหมดรถตู้ภูเขา -->
+                    <div class="truck-body-css">
+                        <div class="truck-window-cutout">
+                            <img src="barista.PNG" alt="Barista" class="barista-img-element">
+                        </div>
+                        <div class="truck-wood-counter">☕ COZY CAT BAR</div>
+                    </div>
+                    
+                    <!-- ด่าน 2: โหมดกระโจมแคมป์ปิ้ง -->
+                    <div class="tent-shape-container">
+                        <div class="tent-top-triangle"></div>
+                        <div class="tent-main-wall">
+                            <div class="tent-window-cutout">
+                                <img src="barista.PNG" alt="Barista" class="barista-img-element">
+                            </div>
+                            <div class="tent-wood-counter">⛺ CAMP CAFE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="npc-container" class="npc-visitor-box">
+                    <img id="npc-character-img" src="bear.PNG" alt="Customer" class="npc-image-element">
+                    <div id="npc-emoji-endgame" class="endgame-emoji hidden">👑</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="control-side">
+            <div id="gameplay-panel">
+                <div id="event-alert-box" class="event-box hidden">
+                    <h4>👮‍♂️ เทศกิจมาสุ่มตรวจความเรียบร้อย!</h4>
+                    <p id="event-text">คำสั่งตรวจ...</p>
+                    <div id="event-action-holder"></div>
+                </div>
+
+                <div class="dialogue-box" id="main-dialogue-box">
+                    <h3 id="npc-name">ยินดีต้อนรับ</h3>
+                    <p id="dialogue-text">กดปุ่มเริ่มเปิดร้านด้านซ้ายเพื่อต้อนรับลูกค้าคนแรกเหมียว...</p>
+                </div>
+
+                <div class="action-section">
+                    <div id="choices-container" class="button-grid"></div>
+
+                    <div id="menu-container" class="menu-grid hidden">
+                        <h4>☕ เมนูเครื่องดื่ม & ของหวานประจำคาเฟ่แมว 🍰</h4>
+                        <div class="menu-options">
+                            <button onclick="serveItem('Warm Hug Cocoa')">Warm Hug Cocoa</button>
+                            <button onclick="serveItem('Midnight Lavender Brew')">Midnight Lavender Brew</button>
+                            <button onclick="serveItem('Crescent Moon Lemon Tart')">Crescent Moon Lemon Tart</button>
+                            <button onclick="serveItem('Whispering Starlight Latte')">Whispering Starlight Latte</button>
+                            <button onclick="serveItem('Aurora Chamomile Tea')">Aurora Chamomile Tea</button>
+                            <button onclick="serveItem('Solitude Cinnamon Bun')">Solitude Cinnamon Bun</button>
+                            <button onclick="serveItem('Shooting Star Pancake')">Shooting Star Pancake</button>
+                            <button onclick="serveItem('Midnight Velvet Brownie')">Midnight Velvet Brownie</button>
+                            <button onclick="serveItem('Twilight Matcha Frappe')">Twilight Matcha Frappe</button>
+                            <button onclick="serveItem('Cloud-Nine Honey Pudding')">Cloud-Nine Honey Pudding</button>
+                        </div>
+                    </div>
+                    
+                    <button id="next-btn" class="menu-btn play-btn hidden" onclick="nextCustomer()">ต้อนรับลูกค้าคนถัดไป (จ่ายค่าเช่าที่ 5 🪙)</button>
+                </div>
+            </div>
+
+            <div class="shop-panel">
+                <h3 id="shop-title">🚐 ร้านค้ารถตู้ภูเขา (ตกแต่งหน้าร้านด่าน 1)</h3>
+                <div id="shop-buttons-container" class="shop-grid">
+                    <button id="btn-Fairy-Lights" onclick="buyDecor('Fairy Lights', 20)">✨ ไฟกระพริบ (20 🪙)</button>
+                    <button id="btn-Vintage-Radio" onclick="buyDecor('Vintage Radio', 35)">📻 วิทยุวินเทจ (35 🪙)</button>
+                    <button id="btn-Cozy-Lamp" onclick="buyDecor('Cozy Lamp', 45)">💡 โคมไฟอุ่น (45 🪙)</button>
+                    <button id="btn-Cat-Plant" onclick="buyDecor('Cat-Plant', 15)">🌱 ต้นไม้แมว (15 🪙)</button>
+                </div>
+                <div class="owned-items">
+                    🛒 ของตกแต่งที่ติดตั้งแล้ว: <span id="owned-list">ยังไม่มี</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
